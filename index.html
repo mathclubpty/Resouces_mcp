@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge Lower Secondary — Stage 7 Placement Test</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#002147; --navy-mid:#003A6E; --navy-light:#E6F1FB;
+    --gold:#B8860B; --green:#1B5E20; --green-light:#E8F5E9;
+    --purple:#311B92; --purple-light:#EDE7F6;
+    --gray-1:#F7F6F3; --gray-2:#EDEBE6; --gray-3:#C8C5BC; --gray-4:#8A8780;
+    --text:#1A1A18; --text-muted:#5A5956;
+    --easy:#1565C0; --easy-bg:#E3F2FD;
+    --med:#E65100;  --med-bg:#FFF3E0;
+    --hard:#880E4F; --hard-bg:#FCE4EC;
+    --radius:10px; --radius-lg:16px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'DM Sans',sans-serif;font-weight:400;color:var(--text);background:var(--gray-1);min-height:100vh;}
+
+  /* COVER */
+  .cover{background:var(--navy);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 2rem;text-align:center;position:relative;overflow:hidden;}
+  .cover::before{content:'';position:absolute;top:-120px;right:-120px;width:400px;height:400px;border:1px solid rgba(255,255,255,0.06);border-radius:50%;}
+  .cover::after{content:'';position:absolute;bottom:-80px;left:-80px;width:280px;height:280px;border:1px solid rgba(255,255,255,0.05);border-radius:50%;}
+  .cover-logo{font-family:'EB Garamond',serif;font-size:11px;letter-spacing:0.3em;color:rgba(255,255,255,0.45);text-transform:uppercase;margin-bottom:2.5rem;}
+  .cover-title{font-family:'EB Garamond',serif;font-size:clamp(28px,5vw,44px);font-weight:400;color:#fff;line-height:1.2;max-width:560px;margin-bottom:0.75rem;}
+  .cover-sub{font-size:14px;color:rgba(255,255,255,0.55);letter-spacing:0.05em;margin-bottom:2rem;}
+  .cover-divider{width:48px;height:1px;background:rgba(184,134,11,0.6);margin:0 auto 2rem;}
+  .cover-instructions{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;max-width:480px;width:100%;margin-bottom:2rem;text-align:left;}
+  .cover-instructions h3{font-size:13px;font-weight:500;color:#fff;margin-bottom:0.75rem;letter-spacing:0.03em;}
+  .ci-step{display:flex;align-items:flex-start;gap:10px;margin-bottom:0.6rem;}
+  .ci-step:last-child{margin-bottom:0;}
+  .ci-num{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;margin-top:1px;}
+  .ci-num.f{background:rgba(21,95,192,0.3);color:#90CAF9;}
+  .ci-num.c{background:rgba(230,81,0,0.3);color:#FFCC80;}
+  .ci-num.e{background:rgba(136,14,79,0.3);color:#F48FB1;}
+  .ci-num.w{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.45);}
+  .ci-step p{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.5;}
+  .ci-step p strong{color:#fff;font-weight:500;}
+  .ci-warn{margin-top:0.5rem;padding-top:0.5rem;border-top:1px solid rgba(255,255,255,0.08);}
+  .cover-field label{display:block;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:6px;}
+  .cover-field input{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:6px;padding:8px 12px;font-size:14px;font-family:'DM Sans',sans-serif;color:#fff;outline:none;transition:border-color 0.2s;}
+  .cover-field input::placeholder{color:rgba(255,255,255,0.2);}
+  .cover-field input:focus{border-color:rgba(184,134,11,0.5);}
+  .cover-name-wrap{max-width:320px;width:100%;margin-bottom:1.5rem;}
+  .start-btn{background:var(--gold);color:#fff;border:none;border-radius:8px;padding:13px 36px;font-size:15px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;letter-spacing:0.02em;transition:background 0.2s,transform 0.1s;}
+  .start-btn:hover{background:#9A7009;} .start-btn:active{transform:scale(0.98);}
+
+  /* EXAM PAGE */
+  .exam-page{display:none;max-width:780px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+  .exam-header{background:var(--navy);color:#fff;border-radius:var(--radius-lg);padding:1.25rem 1.75rem;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  .exam-header-left h1{font-family:'EB Garamond',serif;font-size:19px;font-weight:400;}
+  .exam-header-left p{font-size:12px;color:rgba(255,255,255,0.55);margin-top:3px;}
+  .candidate-pill{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:5px 14px;font-size:13px;color:rgba(255,255,255,0.75);}
+
+  /* PROGRESS BAR */
+  .prog-wrap{background:#fff;border:1px solid var(--gray-2);border-radius:var(--radius-lg);padding:0.75rem 1rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:4px;overflow-x:auto;}
+  .prog-step{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;min-width:60px;position:relative;}
+  .prog-step:not(:last-child)::after{content:'';position:absolute;right:-2px;top:10px;width:1px;height:18px;background:var(--gray-2);}
+  .prog-dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;border:1.5px solid var(--gray-3);color:var(--gray-4);background:#fff;transition:all 0.3s;}
+  .prog-lbl{font-size:10px;color:var(--gray-4);text-align:center;transition:color 0.3s;white-space:nowrap;}
+  .prog-step.done .prog-dot{background:#E8F5E9;border-color:#388E3C;color:#1B5E20;}
+  .prog-step.done .prog-lbl{color:#1B5E20;}
+  .prog-step.cur-easy .prog-dot{background:var(--easy-bg);border-color:var(--easy);color:var(--easy);}
+  .prog-step.cur-easy .prog-lbl{color:var(--easy);font-weight:500;}
+  .prog-step.cur-med  .prog-dot{background:var(--med-bg);border-color:var(--med);color:var(--med);}
+  .prog-step.cur-med  .prog-lbl{color:var(--med);font-weight:500;}
+  .prog-step.cur-hard .prog-dot{background:var(--hard-bg);border-color:var(--hard);color:var(--hard);}
+  .prog-step.cur-hard .prog-lbl{color:var(--hard);font-weight:500;}
+
+  /* SECTION CARD */
+  .section-card{background:#fff;border:1px solid var(--gray-2);border-radius:var(--radius-lg);margin-bottom:1.5rem;overflow:hidden;}
+  .section-head{padding:1rem 1.5rem;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--gray-2);}
+  .sec-badge{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'EB Garamond',serif;font-size:18px;font-weight:400;flex-shrink:0;}
+  .sec-A .sec-badge{background:var(--navy-light);color:var(--navy-mid);}
+  .sec-B .sec-badge{background:var(--green-light);color:var(--green);}
+  .sec-C .sec-badge{background:var(--purple-light);color:var(--purple);}
+  .sec-title{font-size:15px;font-weight:500;} .sec-sub{font-size:12px;color:var(--text-muted);margin-top:2px;}
+  .sec-pts{margin-left:auto;font-size:12px;color:var(--text-muted);white-space:nowrap;}
+
+  /* LEVEL PANEL */
+  .level-panel{display:none;padding:1.25rem 1.5rem;}
+  .level-panel.active{display:block;}
+  .level-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem;flex-wrap:wrap;gap:8px;}
+  .level-label{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:4px 12px;border-radius:12px;letter-spacing:0.03em;}
+  .ll-easy{background:var(--easy-bg);color:var(--easy);}
+  .ll-med{background:var(--med-bg);color:var(--med);}
+  .ll-hard{background:var(--hard-bg);color:var(--hard);}
+  .l-dot{width:7px;height:7px;border-radius:50%;}
+  .ld-easy{background:var(--easy);} .ld-med{background:var(--med);} .ld-hard{background:var(--hard);}
+  .level-desc{font-size:12px;color:var(--text-muted);}
+
+  /* QUESTIONS */
+  .q-block{margin-bottom:1.25rem;} .q-block:last-child{margin-bottom:0;}
+  .q-text{font-size:14px;line-height:1.6;margin-bottom:10px;}
+  .q-num{font-weight:500;}
+  .options{display:flex;flex-direction:column;gap:7px;}
+  .opt{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--gray-2);border-radius:8px;cursor:pointer;font-size:13px;transition:border-color 0.15s,background 0.15s;user-select:none;}
+  .opt:hover{border-color:var(--gray-3);background:var(--gray-1);}
+  .opt input[type=radio]{accent-color:var(--navy-mid);flex-shrink:0;}
+  .opt.selected{border-color:var(--navy-mid);background:var(--navy-light);}
+  .fill-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .fill-in{border:1px solid var(--gray-2);border-radius:8px;padding:8px 14px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--gray-1);min-width:180px;outline:none;transition:border-color 0.2s;}
+  .fill-in:focus{border-color:var(--navy-mid);background:#fff;}
+  .fill-hint{font-size:12px;color:var(--text-muted);}
+  .divider{height:1px;background:var(--gray-2);margin:1.1rem 0;}
+
+  /* UNLOCK BAR */
+  .unlock-bar{display:none;margin-top:1.5rem;padding:1rem 1.25rem;background:var(--gray-1);border-top:1px solid var(--gray-2);text-align:center;}
+  .unlock-bar.vis{display:block;}
+  .unlock-btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:8px;padding:11px 28px;font-size:14px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;color:#fff;transition:background 0.2s,transform 0.1s;}
+  .unlock-btn:active{transform:scale(0.98);}
+  .ub-med{background:var(--med);} .ub-med:hover{background:#BF360C;}
+  .ub-hard{background:var(--hard);} .ub-hard:hover{background:#560027;}
+  .unlock-note{font-size:12px;color:var(--text-muted);margin-top:6px;}
+
+  /* SUBMIT */
+  .submit-section{display:none;background:#fff;border:1px solid var(--gray-2);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;margin-top:0.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  .submit-info{font-size:13px;color:var(--text-muted);}
+  .submit-btn{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:11px 28px;font-size:14px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;transition:background 0.2s;}
+  .submit-btn:hover{background:var(--navy-mid);}
+
+  /* RESULTS */
+  .results-page{display:none;max-width:780px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+  .res-cover{background:var(--navy);border-radius:var(--radius-lg);padding:1.75rem 2rem;color:#fff;margin-bottom:1.5rem;position:relative;overflow:hidden;}
+  .res-cover::after{content:'';position:absolute;right:-40px;top:-40px;width:160px;height:160px;border:1px solid rgba(255,255,255,0.06);border-radius:50%;}
+  .res-cover h2{font-family:'EB Garamond',serif;font-size:22px;font-weight:400;margin-bottom:4px;}
+  .res-cover p{font-size:13px;color:rgba(255,255,255,0.55);}
+  .res-student{margin-top:1rem;font-size:15px;}
+  .res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:1.5rem;}
+  .res-card{background:#fff;border:1px solid var(--gray-2);border-radius:var(--radius-lg);padding:1.25rem;}
+  .res-card-top{font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;}
+  .res-section-title{font-size:14px;font-weight:500;margin-bottom:12px;}
+  .res-score-big{font-size:36px;font-weight:300;line-height:1;}
+  .res-score-of{font-size:14px;color:var(--text-muted);}
+  .res-bar-bg{height:6px;background:var(--gray-2);border-radius:3px;margin:12px 0 10px;overflow:hidden;}
+  .res-bar-fill{height:100%;border-radius:3px;}
+  .res-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:3px 9px;border-radius:10px;}
+  .badge-strong{background:#E8F5E9;color:#1B5E20;}
+  .badge-dev{background:#FFF3E0;color:#E65100;}
+  .badge-needs{background:#FCE4EC;color:#880E4F;}
+  /* section breakdown */
+  .res-sec-block{background:#fff;border:1px solid var(--gray-2);border-radius:var(--radius-lg);margin-bottom:1.25rem;overflow:hidden;}
+  .res-sec-head{padding:0.85rem 1.25rem;background:var(--gray-1);border-bottom:1px solid var(--gray-2);font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+  .res-lvl-block{border-top:1px solid var(--gray-2);}
+  .res-lvl-block:first-child{border-top:none;}
+  .res-lvl-head{padding:0.6rem 1.25rem;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:500;flex-wrap:wrap;gap:6px;}
+  .res-lvl-left{display:flex;align-items:center;gap:7px;}
+  .res-q-rows{padding:0 1.25rem 0.85rem;}
+  .res-q-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--gray-2);font-size:13px;}
+  .res-q-row:last-child{border-bottom:none;}
+  .res-q-id{font-weight:500;min-width:32px;color:var(--text-muted);}
+  .res-q-lbl{flex:1;color:var(--text-muted);}
+  .res-ok{color:#1B5E20;font-weight:500;white-space:nowrap;}
+  .res-no{color:#C62828;font-weight:500;white-space:nowrap;}
+  .total-row{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--gray-2);border-radius:var(--radius);padding:1rem 1.5rem;margin-bottom:1.25rem;}
+  .total-label{font-size:14px;color:var(--text-muted);}
+  .total-val{font-size:22px;font-weight:500;}
+  .cta-card{background:var(--navy);color:#fff;border-radius:var(--radius-lg);padding:1.75rem 2rem;margin-bottom:1.25rem;}
+  .cta-card h3{font-family:'EB Garamond',serif;font-size:20px;font-weight:400;margin-bottom:0.6rem;}
+  .cta-card p{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.7;}
+  .cta-hl{margin-top:1rem;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:0.85rem 1.1rem;font-size:13px;color:rgba(255,255,255,0.85);line-height:1.6;}
+  .cta-hl strong{color:#fff;font-weight:500;}
+  .print-btn{background:transparent;border:1px solid var(--gray-3);border-radius:8px;padding:10px 22px;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;color:var(--text-muted);display:block;margin:0 auto;transition:border-color 0.2s;}
+  .print-btn:hover{border-color:var(--navy);color:var(--navy);}
+  @media(max-width:600px){.res-grid{grid-template-columns:1fr;}.prog-wrap{gap:2px;}.prog-lbl{font-size:9px;}}
+  @media print{body{background:#fff;}.cover,.exam-page{display:none!important;}.results-page{display:block!important;padding:1rem;}.print-btn{display:none;}}
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══ -->
+<div class="cover" id="cover">
+  <div class="cover-logo">Cambridge Assessment International Education</div>
+  <h1 class="cover-title">Lower Secondary Mathematics<br>Stage 7 — Placement Assessment</h1>
+  <p class="cover-sub">Chapters 4 · 5 · 6 &nbsp;·&nbsp; Approx. 30 min</p>
+  <div class="cover-divider"></div>
+  <div class="cover-instructions">
+    <h3>Important — read before you begin</h3>
+    <div class="ci-step">
+      <div class="ci-num f">1</div>
+      <p><strong>Foundation first.</strong> Every section starts at Foundation level — basic recall questions. Answer all 5 before continuing.</p>
+    </div>
+    <div class="ci-step">
+      <div class="ci-num c">2</div>
+      <p><strong>Unlock Core.</strong> When you finish Foundation a button will appear to open the Core level — questions that apply what you know.</p>
+    </div>
+    <div class="ci-step">
+      <div class="ci-num e">3</div>
+      <p><strong>Unlock Extended.</strong> After Core, unlock the Extended level — the most challenging questions requiring reasoning and problem-solving.</p>
+    </div>
+    <div class="ci-step ci-warn">
+      <div class="ci-num w">!</div>
+      <p style="color:rgba(255,255,255,0.5);">You must complete <strong style="color:#fff;">all three levels in every section</strong> for an accurate placement result. Do not skip any level.</p>
+    </div>
+  </div>
+  <div class="cover-name-wrap">
+    <div class="cover-field"><label>Student name</label><input type="text" id="f-name" placeholder="Full name"></div>
+  </div>
+  <button class="start-btn" onclick="startExam()">Begin assessment →</button>
+</div>
+
+<!-- ══ EXAM ══ -->
+<div class="exam-page" id="exam-page">
+  <div class="exam-header">
+    <div class="exam-header-left">
+      <h1>Cambridge Lower Secondary — Stage 7</h1>
+      <p>Placement Assessment &nbsp;·&nbsp; Chapters 4 · 5 · 6</p>
+    </div>
+    <div class="candidate-pill" id="cand-pill">Candidate</div>
+  </div>
+
+  <div class="prog-wrap" id="prog-wrap">
+    <div class="prog-step" id="pg-A-easy"><div class="prog-dot">A1</div><div class="prog-lbl">Ch.4 Found.</div></div>
+    <div class="prog-step" id="pg-A-med"><div class="prog-dot">A2</div><div class="prog-lbl">Ch.4 Core</div></div>
+    <div class="prog-step" id="pg-A-hard"><div class="prog-dot">A3</div><div class="prog-lbl">Ch.4 Ext.</div></div>
+    <div class="prog-step" id="pg-B-easy"><div class="prog-dot">B1</div><div class="prog-lbl">Ch.5 Found.</div></div>
+    <div class="prog-step" id="pg-B-med"><div class="prog-dot">B2</div><div class="prog-lbl">Ch.5 Core</div></div>
+    <div class="prog-step" id="pg-B-hard"><div class="prog-dot">B3</div><div class="prog-lbl">Ch.5 Ext.</div></div>
+    <div class="prog-step" id="pg-C-easy"><div class="prog-dot">C1</div><div class="prog-lbl">Ch.6 Found.</div></div>
+    <div class="prog-step" id="pg-C-med"><div class="prog-dot">C2</div><div class="prog-lbl">Ch.6 Core</div></div>
+    <div class="prog-step" id="pg-C-hard"><div class="prog-dot">C3</div><div class="prog-lbl">Ch.6 Ext.</div></div>
+  </div>
+
+  <!-- ══ SECTION A ══ -->
+  <div class="section-card sec-A">
+    <div class="section-head">
+      <div class="sec-badge">A</div>
+      <div><div class="sec-title">Chapter 4 — Numbers</div><div class="sec-sub">Multiplying & dividing integers · Estimating · Indices</div></div>
+      <div class="sec-pts">15 marks</div>
+    </div>
+    <!-- A Foundation -->
+    <div class="level-panel active" id="panel-A-easy">
+      <div class="level-header"><span class="level-label ll-easy"><span class="l-dot ld-easy"></span>Foundation</span><span class="level-desc">Basic recall — 5 questions</span></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">A1.</span> Calculate: 7 × 8</p><div class="options"><label class="opt"><input type="radio" name="A1" value="0"> A) 54</label><label class="opt"><input type="radio" name="A1" value="0"> B) 58</label><label class="opt"><input type="radio" name="A1" value="1"> C) 56</label><label class="opt"><input type="radio" name="A1" value="0"> D) 48</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">A2.</span> What is 63 ÷ 9?</p><div class="options"><label class="opt"><input type="radio" name="A2" value="0"> A) 8</label><label class="opt"><input type="radio" name="A2" value="1"> B) 7</label><label class="opt"><input type="radio" name="A2" value="0"> C) 9</label><label class="opt"><input type="radio" name="A2" value="0"> D) 6</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">A3.</span> Write 4³ as an ordinary number.</p><div class="fill-wrap"><input class="fill-in" type="text" id="A3" placeholder="Answer"><input type="hidden" id="A3-ans" value="64"><span class="fill-hint">e.g. 8</span></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">A4.</span> Round 47 to the nearest 10.</p><div class="options"><label class="opt"><input type="radio" name="A4" value="0"> A) 40</label><label class="opt"><input type="radio" name="A4" value="1"> B) 50</label><label class="opt"><input type="radio" name="A4" value="0"> C) 47</label><label class="opt"><input type="radio" name="A4" value="0"> D) 45</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">A5.</span> What is the value of 2⁴?</p><div class="options"><label class="opt"><input type="radio" name="A5" value="0"> A) 8</label><label class="opt"><input type="radio" name="A5" value="0"> B) 6</label><label class="opt"><input type="radio" name="A5" value="1"> C) 16</label><label class="opt"><input type="radio" name="A5" value="0"> D) 12</label></div></div>
+      <div class="unlock-bar vis" id="ub-A-med"><button class="unlock-btn ub-med" onclick="unlockLevel('A','med')">Continue to Core level →</button><div class="unlock-note">Foundation done. Click to unlock the Core level.</div></div>
+    </div>
+    <!-- A Core -->
+    <div class="level-panel" id="panel-A-med">
+      <div class="level-header"><span class="level-label ll-med"><span class="l-dot ld-med"></span>Core</span><span class="level-desc">Application — 5 questions</span></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">A6.</span> Calculate: (−6) × (−7)</p><div class="options"><label class="opt"><input type="radio" name="A6" value="0"> A) −42</label><label class="opt"><input type="radio" name="A6" value="1"> B) 42</label><label class="opt"><input type="radio" name="A6" value="0"> C) −13</label><label class="opt"><input type="radio" name="A6" value="0"> D) 13</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">A7.</span> What is (−48) ÷ 6?</p><div class="options"><label class="opt"><input type="radio" name="A7" value="0"> A) 8</label><label class="opt"><input type="radio" name="A7" value="1"> B) −8</label><label class="opt"><input type="radio" name="A7" value="0"> C) −42</label><label class="opt"><input type="radio" name="A7" value="0"> D) 288</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">A8.</span> Estimate 38.7 × 5.1 by rounding each to 1 significant figure.</p><div class="options"><label class="opt"><input type="radio" name="A8" value="0"> A) 150</label><label class="opt"><input type="radio" name="A8" value="1"> B) 200</label><label class="opt"><input type="radio" name="A8" value="0"> C) 195</label><label class="opt"><input type="radio" name="A8" value="0"> D) 250</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">A9.</span> Which of the following equals 3² × 3³?</p><div class="options"><label class="opt"><input type="radio" name="A9" value="0"> A) 3⁶</label><label class="opt"><input type="radio" name="A9" value="1"> B) 3⁵</label><label class="opt"><input type="radio" name="A9" value="0"> C) 9⁵</label><label class="opt"><input type="radio" name="A9" value="0"> D) 6⁵</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">A10.</span> Calculate: (−3) × 4 × (−2)</p><div class="fill-wrap"><input class="fill-in" type="text" id="A10" placeholder="Answer"><input type="hidden" id="A10-ans" value="24"></div></div>
+      <div class="unlock-bar" id="ub-A-hard"><button class="unlock-btn ub-hard" onclick="unlockLevel('A','hard')">Continue to Extended level →</button><div class="unlock-note">Core done. Click to unlock the Extended level.</div></div>
+    </div>
+    <!-- A Extended -->
+    <div class="level-panel" id="panel-A-hard">
+      <div class="level-header"><span class="level-label ll-hard"><span class="l-dot ld-hard"></span>Extended</span><span class="level-desc">Reasoning — 5 questions</span></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">A11.</span> Simplify: 2³ × 2⁴ ÷ 2⁵</p><div class="options"><label class="opt"><input type="radio" name="A11" value="0"> A) 2¹²</label><label class="opt"><input type="radio" name="A11" value="1"> B) 2²</label><label class="opt"><input type="radio" name="A11" value="0"> C) 2⁶</label><label class="opt"><input type="radio" name="A11" value="0"> D) 2⁰</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">A12.</span> The temperature at midnight is −15°C. By noon it rises 23°C. What is the temperature at noon?</p><div class="fill-wrap"><input class="fill-in" type="text" id="A12" placeholder="Answer °C"><input type="hidden" id="A12-ans" value="8"></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">A13.</span> A shop has 144 items in 12 equal boxes. Three boxes are sold. How many items remain?</p><div class="options"><label class="opt"><input type="radio" name="A13" value="0"> A) 96</label><label class="opt"><input type="radio" name="A13" value="1"> B) 108</label><label class="opt"><input type="radio" name="A13" value="0"> C) 36</label><label class="opt"><input type="radio" name="A13" value="0"> D) 120</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">A14.</span> Estimate 4,815 ÷ 49 to 1 significant figure.</p><div class="options"><label class="opt"><input type="radio" name="A14" value="0"> A) 10</label><label class="opt"><input type="radio" name="A14" value="1"> B) 100</label><label class="opt"><input type="radio" name="A14" value="0"> C) 1,000</label><label class="opt"><input type="radio" name="A14" value="0"> D) 50</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">A15.</span> Write the correct value of (−5)² and of −5². Are they equal?</p><div class="fill-wrap" style="flex-direction:column;align-items:flex-start;"><input class="fill-in" type="text" id="A15" placeholder="(−5)² = __ and −5² = __" style="min-width:260px;"><input type="hidden" id="A15-ans" value="25and-25"><span class="fill-hint">e.g. 25 and −25</span></div></div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION B ══ -->
+  <div class="section-card sec-B">
+    <div class="section-head">
+      <div class="sec-badge">B</div>
+      <div><div class="sec-title">Chapter 5 — Algebra</div><div class="sec-sub">Letters for numbers · Forming expressions · Order of algebraic operations</div></div>
+      <div class="sec-pts">15 marks</div>
+    </div>
+    <!-- B Foundation -->
+    <div class="level-panel active" id="panel-B-easy">
+      <div class="level-header"><span class="level-label ll-easy"><span class="l-dot ld-easy"></span>Foundation</span><span class="level-desc">Basic recall — 5 questions</span></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">B1.</span> If <em>x</em> = 3, find the value of 2<em>x</em>.</p><div class="options"><label class="opt"><input type="radio" name="B1" value="0"> A) 5</label><label class="opt"><input type="radio" name="B1" value="1"> B) 6</label><label class="opt"><input type="radio" name="B1" value="0"> C) 23</label><label class="opt"><input type="radio" name="B1" value="0"> D) 8</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">B2.</span> Which expression means "5 more than <em>n</em>"?</p><div class="options"><label class="opt"><input type="radio" name="B2" value="0"> A) 5<em>n</em></label><label class="opt"><input type="radio" name="B2" value="1"> B) <em>n</em> + 5</label><label class="opt"><input type="radio" name="B2" value="0"> C) <em>n</em> − 5</label><label class="opt"><input type="radio" name="B2" value="0"> D) 5 − <em>n</em></label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">B3.</span> Simplify: <em>a</em> + <em>a</em> + <em>a</em></p><div class="fill-wrap"><input class="fill-in" type="text" id="B3" placeholder="Answer"><input type="hidden" id="B3-ans" value="3a"></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">B4.</span> If <em>y</em> = 5, what is <em>y</em>²?</p><div class="options"><label class="opt"><input type="radio" name="B4" value="0"> A) 10</label><label class="opt"><input type="radio" name="B4" value="1"> B) 25</label><label class="opt"><input type="radio" name="B4" value="0"> C) 52</label><label class="opt"><input type="radio" name="B4" value="0"> D) 15</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">B5.</span> Calculate: 10 + 2 × 3</p><div class="options"><label class="opt"><input type="radio" name="B5" value="0"> A) 36</label><label class="opt"><input type="radio" name="B5" value="1"> B) 16</label><label class="opt"><input type="radio" name="B5" value="0"> C) 12</label><label class="opt"><input type="radio" name="B5" value="0"> D) 20</label></div></div>
+      <div class="unlock-bar vis" id="ub-B-med"><button class="unlock-btn ub-med" onclick="unlockLevel('B','med')">Continue to Core level →</button><div class="unlock-note">Foundation done. Click to unlock the Core level.</div></div>
+    </div>
+    <!-- B Core -->
+    <div class="level-panel" id="panel-B-med">
+      <div class="level-header"><span class="level-label ll-med"><span class="l-dot ld-med"></span>Core</span><span class="level-desc">Application — 5 questions</span></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">B6.</span> If <em>n</em> = 4, find the value of 3<em>n</em> − 5.</p><div class="fill-wrap"><input class="fill-in" type="text" id="B6" placeholder="Answer"><input type="hidden" id="B6-ans" value="7"></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">B7.</span> A bag has <em>x</em> apples. A second bag has 3 more than twice that. Which expression represents the second bag?</p><div class="options"><label class="opt"><input type="radio" name="B7" value="0"> A) 3<em>x</em> + 2</label><label class="opt"><input type="radio" name="B7" value="1"> B) 2<em>x</em> + 3</label><label class="opt"><input type="radio" name="B7" value="0"> C) 2 + 3<em>x</em></label><label class="opt"><input type="radio" name="B7" value="0"> D) <em>x</em> + 5</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">B8.</span> Simplify: 4<em>a</em> + 7<em>b</em> − 2<em>a</em> + <em>b</em></p><div class="fill-wrap"><input class="fill-in" type="text" id="B8" placeholder="Answer"><input type="hidden" id="B8-ans" value="2a+8b"><span class="fill-hint">no spaces, e.g. 2a+8b</span></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">B9.</span> Calculate: 5 + 3 × (2²) − 1</p><div class="options"><label class="opt"><input type="radio" name="B9" value="0"> A) 30</label><label class="opt"><input type="radio" name="B9" value="0"> B) 20</label><label class="opt"><input type="radio" name="B9" value="1"> C) 16</label><label class="opt"><input type="radio" name="B9" value="0"> D) 48</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">B10.</span> Perimeter P = 2(l + w). Find P when l = 5 and w = 3.</p><div class="fill-wrap"><input class="fill-in" type="text" id="B10" placeholder="Answer"><input type="hidden" id="B10-ans" value="16"></div></div>
+      <div class="unlock-bar" id="ub-B-hard"><button class="unlock-btn ub-hard" onclick="unlockLevel('B','hard')">Continue to Extended level →</button><div class="unlock-note">Core done. Click to unlock the Extended level.</div></div>
+    </div>
+    <!-- B Extended -->
+    <div class="level-panel" id="panel-B-hard">
+      <div class="level-header"><span class="level-label ll-hard"><span class="l-dot ld-hard"></span>Extended</span><span class="level-desc">Reasoning — 5 questions</span></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">B11.</span> Expand and simplify: 3(2<em>x</em> + 4) − 2(<em>x</em> − 1)</p><div class="fill-wrap"><input class="fill-in" type="text" id="B11" placeholder="Answer"><input type="hidden" id="B11-ans" value="4x+14"><span class="fill-hint">e.g. 4x+14</span></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">B12.</span> Taxi cost: C = f + 1.5d. With f = 3 and d = 8, what is C?</p><div class="options"><label class="opt"><input type="radio" name="B12" value="1"> A) 15</label><label class="opt"><input type="radio" name="B12" value="0"> B) 12</label><label class="opt"><input type="radio" name="B12" value="0"> C) 24</label><label class="opt"><input type="radio" name="B12" value="0"> D) 11</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">B13.</span> Calculate: 4² − (3 + 1) × 2 + 10 ÷ 2</p><div class="fill-wrap"><input class="fill-in" type="text" id="B13" placeholder="Answer"><input type="hidden" id="B13-ans" value="13"></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">B14.</span> If 3<em>m</em> + 7 = 22, what is the value of <em>m</em>?</p><div class="options"><label class="opt"><input type="radio" name="B14" value="0"> A) 3</label><label class="opt"><input type="radio" name="B14" value="1"> B) 5</label><label class="opt"><input type="radio" name="B14" value="0"> C) 7</label><label class="opt"><input type="radio" name="B14" value="0"> D) 9</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">B15.</span> Area of a rectangle with length (2<em>x</em> + 3) and width 4. Simplify fully.</p><div class="fill-wrap"><input class="fill-in" type="text" id="B15" placeholder="Answer"><input type="hidden" id="B15-ans" value="8x+12"></div></div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION C ══ -->
+  <div class="section-card sec-C">
+    <div class="section-head">
+      <div class="sec-badge">C</div>
+      <div><div class="sec-title">Chapter 6 — Geometry</div><div class="sec-sub">Polygons · Line symmetry · Rotational symmetry</div></div>
+      <div class="sec-pts">15 marks</div>
+    </div>
+    <!-- C Foundation -->
+    <div class="level-panel active" id="panel-C-easy">
+      <div class="level-header"><span class="level-label ll-easy"><span class="l-dot ld-easy"></span>Foundation</span><span class="level-desc">Basic recall — 5 questions</span></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">C1.</span> How many sides does a pentagon have?</p><div class="options"><label class="opt"><input type="radio" name="C1" value="0"> A) 4</label><label class="opt"><input type="radio" name="C1" value="1"> B) 5</label><label class="opt"><input type="radio" name="C1" value="0"> C) 6</label><label class="opt"><input type="radio" name="C1" value="0"> D) 8</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">C2.</span> A square has how many lines of symmetry?</p><div class="options"><label class="opt"><input type="radio" name="C2" value="0"> A) 2</label><label class="opt"><input type="radio" name="C2" value="1"> B) 4</label><label class="opt"><input type="radio" name="C2" value="0"> C) 1</label><label class="opt"><input type="radio" name="C2" value="0"> D) 8</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">C3.</span> What is the order of rotational symmetry of a square?</p><div class="fill-wrap"><input class="fill-in" type="text" id="C3" placeholder="Answer"><input type="hidden" id="C3-ans" value="4"></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">C4.</span> A triangle with all sides equal is called:</p><div class="options"><label class="opt"><input type="radio" name="C4" value="0"> A) Scalene</label><label class="opt"><input type="radio" name="C4" value="0"> B) Isosceles</label><label class="opt"><input type="radio" name="C4" value="1"> C) Equilateral</label><label class="opt"><input type="radio" name="C4" value="0"> D) Right-angled</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">C5.</span> The sum of interior angles of a triangle is:</p><div class="options"><label class="opt"><input type="radio" name="C5" value="0"> A) 90°</label><label class="opt"><input type="radio" name="C5" value="1"> B) 180°</label><label class="opt"><input type="radio" name="C5" value="0"> C) 270°</label><label class="opt"><input type="radio" name="C5" value="0"> D) 360°</label></div></div>
+      <div class="unlock-bar vis" id="ub-C-med"><button class="unlock-btn ub-med" onclick="unlockLevel('C','med')">Continue to Core level →</button><div class="unlock-note">Foundation done. Click to unlock the Core level.</div></div>
+    </div>
+    <!-- C Core -->
+    <div class="level-panel" id="panel-C-med">
+      <div class="level-header"><span class="level-label ll-med"><span class="l-dot ld-med"></span>Core</span><span class="level-desc">Application — 5 questions</span></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">C6.</span> What is the sum of interior angles of a hexagon?</p><div class="options"><label class="opt"><input type="radio" name="C6" value="0"> A) 540°</label><label class="opt"><input type="radio" name="C6" value="1"> B) 720°</label><label class="opt"><input type="radio" name="C6" value="0"> C) 360°</label><label class="opt"><input type="radio" name="C6" value="0"> D) 900°</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">C7.</span> A regular pentagon has how many lines of symmetry?</p><div class="options"><label class="opt"><input type="radio" name="C7" value="0"> A) 4</label><label class="opt"><input type="radio" name="C7" value="1"> B) 5</label><label class="opt"><input type="radio" name="C7" value="0"> C) 6</label><label class="opt"><input type="radio" name="C7" value="0"> D) 10</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">C8.</span> What is the order of rotational symmetry of a regular hexagon?</p><div class="fill-wrap"><input class="fill-in" type="text" id="C8" placeholder="Answer"><input type="hidden" id="C8-ans" value="6"></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">C9.</span> Which polygon is NOT a regular polygon?</p><div class="options"><label class="opt"><input type="radio" name="C9" value="0"> A) Equilateral triangle</label><label class="opt"><input type="radio" name="C9" value="1"> B) Rectangle</label><label class="opt"><input type="radio" name="C9" value="0"> C) Square</label><label class="opt"><input type="radio" name="C9" value="0"> D) Regular octagon</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">C10.</span> Rotational symmetry order = 1 means the shape looks the same after:</p><div class="options"><label class="opt"><input type="radio" name="C10" value="0"> A) 90°</label><label class="opt"><input type="radio" name="C10" value="0"> B) 180°</label><label class="opt"><input type="radio" name="C10" value="1"> C) 360° only (no rotational symmetry)</label><label class="opt"><input type="radio" name="C10" value="0"> D) 45°</label></div></div>
+      <div class="unlock-bar" id="ub-C-hard"><button class="unlock-btn ub-hard" onclick="unlockLevel('C','hard')">Continue to Extended level →</button><div class="unlock-note">Core done. Click to unlock the Extended level.</div></div>
+    </div>
+    <!-- C Extended -->
+    <div class="level-panel" id="panel-C-hard">
+      <div class="level-header"><span class="level-label ll-hard"><span class="l-dot ld-hard"></span>Extended</span><span class="level-desc">Reasoning — 5 questions</span></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">C11.</span> A regular polygon has interior angles of 150°. How many sides does it have?</p><div class="options"><label class="opt"><input type="radio" name="C11" value="0"> A) 8</label><label class="opt"><input type="radio" name="C11" value="0"> B) 10</label><label class="opt"><input type="radio" name="C11" value="1"> C) 12</label><label class="opt"><input type="radio" name="C11" value="0"> D) 15</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">C12.</span> In a regular polygon, the order of rotational symmetry equals:</p><div class="options"><label class="opt"><input type="radio" name="C12" value="0"> A) The number of diagonals</label><label class="opt"><input type="radio" name="C12" value="1"> B) The number of sides</label><label class="opt"><input type="radio" name="C12" value="0"> C) Half the number of angles</label><label class="opt"><input type="radio" name="C12" value="0"> D) Sum of angles ÷ 360</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">C13.</span> What is one interior angle of a regular octagon?</p><div class="fill-wrap"><input class="fill-in" type="text" id="C13" placeholder="Answer °"><input type="hidden" id="C13-ans" value="135"></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">C14.</span> A shape has exactly 2 lines of symmetry and rotational symmetry of order 2. Which could it be?</p><div class="options"><label class="opt"><input type="radio" name="C14" value="0"> A) Equilateral triangle</label><label class="opt"><input type="radio" name="C14" value="1"> B) Rectangle</label><label class="opt"><input type="radio" name="C14" value="0"> C) Kite</label><label class="opt"><input type="radio" name="C14" value="0"> D) Regular pentagon</label></div></div>
+      <div class="divider"></div>
+      <div class="q-block"><p class="q-text"><span class="q-num">C15.</span> A regular polygon has an exterior angle of 36°. What is its name?</p><div class="fill-wrap"><input class="fill-in" type="text" id="C15" placeholder="Answer"><input type="hidden" id="C15-ans" value="decagon"><span class="fill-hint">e.g. hexagon</span></div></div>
+    </div>
+  </div>
+
+  <div class="submit-section" id="submit-section">
+    <div class="submit-info">All three levels complete in every section. Submit to view your full placement report.</div>
+    <button class="submit-btn" onclick="gradeExam()">Submit and view results →</button>
+  </div>
+</div>
+
+<!-- ══ RESULTS ══ -->
+<div class="results-page" id="results-page">
+  <div class="res-cover">
+    <h2>Assessment Results</h2>
+    <p>Cambridge Lower Secondary Mathematics — Stage 7 · Placement Report</p>
+    <div class="res-student" id="res-student"></div>
+  </div>
+  <div class="res-grid" id="res-grid"></div>
+  <div class="total-row"><span class="total-label">Overall total</span><span class="total-val" id="total-val">—</span></div>
+  <div id="res-details"></div>
+  <div class="cta-card">
+    <h3>A note for parents and guardians</h3>
+    <p id="cta-body"></p>
+    <div class="cta-hl" id="cta-hl"></div>
+  </div>
+  <button class="print-btn" onclick="window.print()">⬇ Download / print this report</button>
+</div>
+
+<script>
+const unlocked = {A:{easy:true,med:false,hard:false},B:{easy:true,med:false,hard:false},C:{easy:true,med:false,hard:false}};
+
+function startExam(){
+  const name=document.getElementById('f-name').value.trim();
+  if(!name){alert('Please enter the student\'s name before starting.');return;}
+  document.getElementById('cover').style.display='none';
+  document.getElementById('exam-page').style.display='block';
+  document.getElementById('cand-pill').textContent=name;
+  updateProgress();
+  window.scrollTo(0,0);
+}
+
+function unlockLevel(sec,lvl){
+  unlocked[sec][lvl]=true;
+  document.getElementById('panel-'+sec+'-'+lvl).classList.add('active');
+  if(lvl==='med') document.getElementById('ub-'+sec+'-med').style.display='none';
+  if(lvl==='hard') document.getElementById('ub-'+sec+'-hard').style.display='none';
+  if(lvl==='med') document.getElementById('ub-'+sec+'-hard').classList.add('vis');
+  updateProgress();
+  checkAllDone();
+  setTimeout(()=>document.getElementById('panel-'+sec+'-'+lvl).scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+
+function updateProgress(){
+  [['A','easy'],['A','med'],['A','hard'],['B','easy'],['B','med'],['B','hard'],['C','easy'],['C','med'],['C','hard']].forEach(([s,l])=>{
+    const el=document.getElementById('pg-'+s+'-'+l);
+    el.className='prog-step'+(unlocked[s][l]?' done':'');
+  });
+}
+
+function checkAllDone(){
+  if(['A','B','C'].every(s=>unlocked[s].easy&&unlocked[s].med&&unlocked[s].hard)){
+    const sub=document.getElementById('submit-section');
+    sub.style.display='flex';
+    setTimeout(()=>sub.scrollIntoView({behavior:'smooth',block:'start'}),200);
+  }
+}
+
+document.querySelectorAll('.opt').forEach(label=>{
+  label.addEventListener('click',()=>{
+    const r=label.querySelector('input[type=radio]');
+    if(!r)return;
+    document.querySelectorAll(`input[name="${r.name}"]`).forEach(x=>x.closest('.opt').classList.remove('selected'));
+    label.classList.add('selected');
+  });
+});
+
+function norm(s){return s.toLowerCase().replace(/\s+/g,'').replace(/×/g,'x').replace(/−/g,'-');}
+
+const qDef={
+  A:{
+    easy:[{t:'r',n:'A1',label:'7 × 8'},{t:'r',n:'A2',label:'63 ÷ 9'},{t:'f',id:'A3',ans:'64',label:'4³'},{t:'r',n:'A4',label:'Round 47'},{t:'r',n:'A5',label:'2⁴'}],
+    med: [{t:'r',n:'A6',label:'(−6)×(−7)'},{t:'r',n:'A7',label:'(−48)÷6'},{t:'r',n:'A8',label:'Estimate 38.7×5.1'},{t:'r',n:'A9',label:'3²×3³'},{t:'f',id:'A10',ans:'24',label:'(−3)×4×(−2)'}],
+    hard:[{t:'r',n:'A11',label:'2³×2⁴÷2⁵'},{t:'f',id:'A12',ans:'8',label:'Temperature problem'},{t:'r',n:'A13',label:'Shop boxes'},{t:'r',n:'A14',label:'Estimate 4815÷49'},{t:'f',id:'A15',ans:'25and-25',alts:['25,-25','25and−25'],label:'(−5)² vs −5²'}]
+  },
+  B:{
+    easy:[{t:'r',n:'B1',label:'2x when x=3'},{t:'r',n:'B2',label:'5 more than n'},{t:'f',id:'B3',ans:'3a',label:'a+a+a'},{t:'r',n:'B4',label:'y² when y=5'},{t:'r',n:'B5',label:'10+2×3'}],
+    med: [{t:'f',id:'B6',ans:'7',label:'3n−5 when n=4'},{t:'r',n:'B7',label:'Form expression'},{t:'f',id:'B8',ans:'2a+8b',alts:['2a+8b'],label:'Simplify 4a+7b−2a+b'},{t:'r',n:'B9',label:'5+3×(2²)−1'},{t:'f',id:'B10',ans:'16',label:'P=2(l+w)'}],
+    hard:[{t:'f',id:'B11',ans:'4x+14',label:'3(2x+4)−2(x−1)'},{t:'r',n:'B12',label:'Taxi formula C=f+1.5d'},{t:'f',id:'B13',ans:'13',label:'4²−(3+1)×2+10÷2'},{t:'r',n:'B14',label:'3m+7=22'},{t:'f',id:'B15',ans:'8x+12',label:'Area (2x+3)×4'}]
+  },
+  C:{
+    easy:[{t:'r',n:'C1',label:'Pentagon sides'},{t:'r',n:'C2',label:'Square symmetry lines'},{t:'f',id:'C3',ans:'4',label:'Square rotational order'},{t:'r',n:'C4',label:'Equal-sided triangle'},{t:'r',n:'C5',label:'Triangle angle sum'}],
+    med: [{t:'r',n:'C6',label:'Hexagon angle sum'},{t:'r',n:'C7',label:'Pentagon symmetry lines'},{t:'f',id:'C8',ans:'6',label:'Hexagon rotational order'},{t:'r',n:'C9',label:'Not a regular polygon'},{t:'r',n:'C10',label:'Order-1 rotation'}],
+    hard:[{t:'r',n:'C11',label:'Interior 150° polygon'},{t:'r',n:'C12',label:'Rotational order rule'},{t:'f',id:'C13',ans:'135',label:'Octagon interior angle'},{t:'r',n:'C14',label:'2 lines + order-2 shape'},{t:'f',id:'C15',ans:'decagon',label:'Exterior 36° polygon'}]
+  }
+};
+
+const secMeta={
+  A:{title:'Chapter 4 — Numbers',topics:'Multiplying/dividing integers · Estimating · Indices',color:'#185FA5',bar:'#185FA5'},
+  B:{title:'Chapter 5 — Algebra',topics:'Letters for numbers · Forming expressions · Order of operations',color:'#2E7D32',bar:'#388E3C'},
+  C:{title:'Chapter 6 — Geometry',topics:'Polygons · Line symmetry · Rotational symmetry',color:'#4527A0',bar:'#5E35B1'}
+};
+const lvlMeta={
+  easy:{label:'Foundation',bg:'var(--easy-bg)',col:'var(--easy)',dot:'#1565C0'},
+  med: {label:'Core',      bg:'var(--med-bg)', col:'var(--med)', dot:'#E65100'},
+  hard:{label:'Extended',  bg:'var(--hard-bg)',col:'var(--hard)',dot:'#880E4F'}
+};
+
+function gradeQ(q){
+  if(q.t==='r'){const s=document.querySelector(`input[name="${q.n}"]:checked`);return s&&s.value==='1'?1:0;}
+  const v=norm(document.getElementById(q.id).value);
+  return v===norm(q.ans)||(q.alts||[]).map(norm).includes(v)?1:0;
+}
+
+function gradeExam(){
+  const name=document.getElementById('f-name').value||'the student';
+  document.getElementById('exam-page').style.display='none';
+  document.getElementById('results-page').style.display='block';
+  window.scrollTo(0,0);
+  document.getElementById('res-student').innerHTML=`<strong>${name}</strong>`;
+
+  const grid=document.getElementById('res-grid');
+  const det=document.getElementById('res-details');
+  grid.innerHTML=''; det.innerHTML='';
+  let grand=0; const weak=[];
+
+  ['A','B','C'].forEach(sec=>{
+    const m=secMeta[sec];
+    let easy=0,med=0,hard=0;
+    qDef[sec].easy.forEach(q=>easy+=gradeQ(q));
+    qDef[sec].med.forEach(q=>med+=gradeQ(q));
+    qDef[sec].hard.forEach(q=>hard+=gradeQ(q));
+    const tot=easy+med+hard; grand+=tot;
+    const s5=parseFloat(((tot/15)*5).toFixed(1));
+    const pct=Math.round((tot/15)*100);
+    if(s5<2.5) weak.push(m.title);
+    const b=s5>=4?'badge-strong':s5>=2.5?'badge-dev':'badge-needs';
+    const bl=s5>=4?'Strong':s5>=2.5?'Developing':'Needs support';
+
+    /* summary card */
+    grid.innerHTML+=`<div class="res-card">
+      <div class="res-card-top">Section ${sec}</div>
+      <div class="res-section-title">${m.title}</div>
+      <div><span class="res-score-big" style="color:${m.color}">${s5.toFixed(1)}</span><span class="res-score-of"> / 5.0</span></div>
+      <div class="res-bar-bg"><div class="res-bar-fill" style="width:${pct}%;background:${m.bar}"></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#8A8780;margin-top:4px;">
+        <span>F: ${easy}/5 · C: ${med}/5 · E: ${hard}/5</span>
+        <span class="res-badge ${b}">${bl}</span>
+      </div>
+    </div>`;
+
+    /* per-level breakdown */
+    let lvlHtml='';
+    ['easy','med','hard'].forEach(lvl=>{
+      const lm=lvlMeta[lvl];
+      const qs=qDef[sec][lvl];
+      const sc=qs.reduce((s,q)=>s+gradeQ(q),0);
+      const s5l=parseFloat(((sc/5)*5).toFixed(1));
+      const bl2=s5l>=4?'badge-strong':s5l>=2.5?'badge-dev':'badge-needs';
+      const blt=s5l>=4?'Strong':s5l>=2.5?'Developing':'Needs support';
+      const rows=qs.map(q=>{
+        const ok=gradeQ(q);
+        const id=q.t==='r'?q.n:q.id;
+        return `<div class="res-q-row">
+          <span class="res-q-id">${id}</span>
+          <span class="res-q-lbl">${q.label}</span>
+          <span class="${ok?'res-ok':'res-no'}">${ok?'✓ Correct':'✗ Incorrect'}</span>
+        </div>`;
+      }).join('');
+      lvlHtml+=`<div class="res-lvl-block">
+        <div class="res-lvl-head" style="background:${lm.bg}">
+          <div class="res-lvl-left">
+            <span style="width:8px;height:8px;border-radius:50%;background:${lm.dot};display:inline-block;"></span>
+            <span style="color:${lm.col};font-weight:500;">${lm.label}</span>
+          </div>
+          <div style="color:${lm.col};display:flex;align-items:center;gap:6px;">
+            ${sc}/5 &nbsp;·&nbsp; ${s5l.toFixed(1)}/5.0
+            <span class="res-badge ${bl2}">${blt}</span>
+          </div>
+        </div>
+        <div class="res-q-rows">${rows}</div>
+      </div>`;
+    });
+
+    const sb=s5>=4?'badge-strong':s5>=2.5?'badge-dev':'badge-needs';
+    const sbl=s5>=4?'Strong':s5>=2.5?'Developing':'Needs support';
+    det.innerHTML+=`<div class="res-sec-block">
+      <div class="res-sec-head" style="color:${m.color}">
+        <span>${m.title}</span>
+        <span style="font-size:13px;font-weight:400;">${tot}/15 marks &nbsp;·&nbsp; ${s5.toFixed(1)}/5.0 &nbsp;<span class="res-badge ${sb}">${sbl}</span></span>
+      </div>
+      ${lvlHtml}
+    </div>`;
+  });
+
+  document.getElementById('total-val').textContent=
+    parseFloat(((grand/45)*5).toFixed(1))+' / 5.0  ('+grand+'/45 marks)';
+
+  const first=name.split(' ')[0];
+  let body=`Dear parent/guardian, this diagnostic assessment evaluates ${first}'s current readiness across three Cambridge Lower Secondary Stage 7 topics. `;
+  if(weak.length===0){body+=`${first} shows a solid foundation across all sections and levels. Targeted sessions can consolidate Extended-level reasoning and prepare for formal examinations.`;}
+  else{body+=`The results indicate that ${first} would benefit from focused support, particularly in: <strong>${weak.join(' and ')}</strong>. Early, structured intervention at this stage makes a significant difference in long-term performance.`;}
+  document.getElementById('cta-body').innerHTML=body;
+  document.getElementById('cta-hl').innerHTML=`<strong>Online tutoring — 4 sessions × 40 minutes.</strong> Each session is built around ${first}'s exact diagnostic results, targeting the specific gaps shown in this report using Cambridge-aligned materials. Contact us to schedule a free 15-minute consultation call.`;
+}
+</script>
+</body>
+</html>
